@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EvoGame ID — Top Up Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <div class="brand-logo" aria-hidden="true">EVO</div>
+        <div class="brand-text">
+          <h1 class="brand-name">EvoGame ID</h1>
+          <p class="brand-sub">Top-Up Robux, Diamond &amp; UC</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="clock-pill" id="wib-clock">WIB --:--:--</div>
+        <div class="store-status-pill closed" id="store-status-pill">
+          <span class="status-dot"></span>
+          <span id="store-status-text">MEMUAT</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="layout-grid">
+
+      <div class="catalog-col">
+        <section class="panel">
+          <div class="panel-header between">
+            <div class="panel-title-group">
+              <span class="step-badge">01</span>
+              <h2>Pilih Game</h2>
+            </div>
+            <span class="panel-tag">Manual Top-Up</span>
+          </div>
+          <div class="game-tabs" id="game-tabs"></div>
+        </section>
+
+        <section class="panel" id="panel-products" hidden>
+          <div class="panel-header between">
+            <div class="panel-title-group">
+              <span class="step-badge">02</span>
+              <h2>Pilih Nominal</h2>
+            </div>
+            <span class="panel-tag" id="selected-game-tag">-</span>
+          </div>
+          <p class="game-desc" id="game-description"></p>
+          <div class="product-grid" id="product-grid"></div>
+        </section>
+
+        <section class="panel" id="panel-account" hidden>
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="step-badge">03</span>
+              <h2>Informasi Akun</h2>
+            </div>
+          </div>
+
+          <form id="account-form" class="form-grid" autocomplete="off">
+            <div class="input-group" id="wrap-roblox" hidden>
+              <label for="roblox-input">Username Roblox / Email Penerima</label>
+              <input id="roblox-input" type="text" placeholder="Contoh: Evouser123">
+              <small class="field-note">Tanpa password/OTP. Dikirim melalui Gift Card resmi.</small>
+            </div>
+
+            <div class="input-group" id="wrap-player-id" hidden>
+              <label for="player-id-input">User ID</label>
+              <input id="player-id-input" type="text" inputmode="numeric" placeholder="Contoh: 123456789">
+            </div>
+
+            <div class="input-group" id="wrap-zone-id" hidden>
+              <label for="zone-id-input">Zone ID</label>
+              <input id="zone-id-input" type="text" inputmode="numeric" placeholder="Contoh: 1234">
+            </div>
+
+            <div class="input-row">
+              <div class="input-group">
+                <label for="buyer-name-input">Nama Pemesan <span class="opt">(opsional)</span></label>
+                <input id="buyer-name-input" type="text" placeholder="Nama kamu">
+              </div>
+              <div class="input-group">
+                <label for="notes-input">Catatan <span class="opt">(opsional)</span></label>
+                <input id="notes-input" type="text" placeholder="Contoh: proses cepat">
+              </div>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <aside class="checkout-col">
+        <div class="panel kasir-panel" id="kasir-panel">
+          <div class="panel-header between">
+            <div class="panel-title-group">
+              <span class="step-badge">04</span>
+              <h2>Ringkasan Order</h2>
+            </div>
+            <span class="admin-single-tag" id="admin-single-tag">14.00 - 22.00 WIB</span>
+          </div>
+
+          <div class="receipt-list">
+            <div class="receipt-row"><span>Platform</span><strong id="sum-game">Belum dipilih</strong></div>
+            <div class="receipt-row"><span>Nominal</span><strong id="sum-item" class="text-red">-</strong></div>
+            <div class="receipt-row"><span>Akun / ID</span><strong id="sum-account">-</strong></div>
+            <div class="receipt-row"><span>Harga Paket</span><strong id="sum-price">Rp 0</strong></div>
+            <div class="receipt-row"><span>Biaya Layanan</span><strong class="text-red" id="sum-fee">+Rp 150</strong></div>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div class="sub-block">
+            <h3>Metode Pembayaran</h3>
+            <div class="qris-box" id="qris-box">
+              <div class="qris-left">
+                <span class="qris-badge">QRIS</span>
+                <div>
+                  <strong>QRIS Only</strong>
+                  <p>Biaya layanan Rp 150. QR dikirim Admin via WhatsApp.</p>
+                </div>
+              </div>
+              <span class="radio-check">✓</span>
+            </div>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div class="sub-block">
+            <h3>Admin Tujuan</h3>
+            <div class="admin-single-card">
+              <div class="admin-info">
+                <strong id="admin-name-display">Admin EvoGame</strong>
+                <span id="admin-shift-display">Shift: 14.00 - 22.00 WIB</span>
+              </div>
+              <span class="status-pill offline" id="admin-status-pill">OFFLINE</span>
+            </div>
+            <p class="admin-warning">
+              Pembayaran dikunci otomatis di luar jam <strong>14.00 – 22.00 WIB</strong>.
+            </p>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div class="total-bar">
+            <div>
+              <span class="total-label">Total Bayar</span>
+              <small class="total-sub">Sudah termasuk biaya layanan</small>
+            </div>
+            <strong class="total-amount" id="sum-total">Rp 0</strong>
+          </div>
+
+          <p class="error-msg" id="checkout-error"></p>
+
+          <div class="checkout-btn-wrap" id="checkout-btn-wrap">
+            <button type="button" class="btn-checkout" id="btn-checkout">Pesan via WhatsApp</button>
+            <div class="checkout-lock-overlay" id="checkout-lock-overlay" hidden>
+              <span>🔒</span>
+              <span>DIKUNCI — ADMIN OFFLINE</span>
+            </div>
+          </div>
+
+          <div class="success-alert" id="checkout-success" hidden>
+            Pesanan tercatat. Jika WhatsApp tidak terbuka,
+            <a id="success-wa-link" href="#" target="_blank" rel="noopener noreferrer">klik di sini</a>.
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="history-bar-panel" id="history-panel">
+      <div class="history-bar-header">
+        <div class="history-title-wrap">
+          <h2>Riwayat Pesanan</h2>
+          <span class="panel-tag" id="history-tag">0 Transaksi</span>
+        </div>
+        <span class="history-hint">Geser ke samping &rarr;</span>
+      </div>
+      <div class="history-empty" id="history-empty">Belum ada riwayat pesanan di perangkat ini.</div>
+      <div class="history-bar-track" id="history-list" hidden></div>
+    </section>
+  </main>
+
+  <div class="floating-lock-wrapper" id="floating-lock-wrapper" hidden>
+    <div class="floating-lock-card" id="floating-lock-card">
+      <div class="floating-lock-top">
+        <div class="floating-lock-title">
+          <span class="floating-lock-icon">🔒</span>
+          <div>
+            <strong>Pembayaran Dikunci</strong>
+            <span>Admin Sedang Offline</span>
+          </div>
+        </div>
+        <button type="button" class="popup-minimize-btn" id="popup-minimize-btn" title="Kecilkan">&minus;</button>
+      </div>
+      <p class="floating-lock-desc">
+        Jam operasional Admin adalah <strong>14.00 – 22.00 WIB</strong>. Sistem mengunci transaksi di luar jam tersebut.
+      </p>
+      <div class="floating-lock-timer">
+        <span>Toko buka dalam:</span>
+        <strong id="lock-countdown">--:--:--</strong>
+      </div>
+    </div>
+
+    <button type="button" class="floating-lock-pill" id="floating-lock-pill" hidden>
+      <span class="status-dot red"></span>
+      <span>Toko Tutup</span>
+      <strong id="lock-pill-countdown">--:--:--</strong>
+    </button>
+  </div>
+
+  <footer class="site-footer">
+    <p>Keamanan Akun: EvoGame ID tidak pernah meminta password atau OTP akun game Anda.</p>
+    <p>&copy; <span id="year-now"></span> EvoGame ID</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
